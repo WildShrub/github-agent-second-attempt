@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "github-agent"
+version = "0.1.0"
+description = "GitHub Repository CLI Agent with multi-agent architecture"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = [
+    "requests>=2.31.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/github-agent"
+Repository = "https://github.com/yourusername/github-agent"
+Issues = "https://github.com/yourusername/github-agent/issues"
+
+[project.scripts]
+github-agent = "main:main"
+
+[tool.setuptools]
+packages = ["agents", "models", "reflection", "tasks", "tools", "workflow"]
+package-dir = {"" = "."}
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "*.txt"]

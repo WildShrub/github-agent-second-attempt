@@ -1,0 +1,13 @@
+# Basic AI Agent Requirements
+
+# Core dependencies
+python-dotenv==1.0.0
+
+# Optional: For OpenAI support
+# openai>=0.27.0
+
+# Optional: For Ollama support (already installed)
+requests>=2.0.0
+
+# Development (optional)
+# pytest>=7.0.0
