@@ -62,6 +62,51 @@ github-agent review --base main
 github-agent review --range HEAD~3..HEAD
 ```
 
+#### Using --range for Commit Ranges
+
+The `--range` option lets you review changes between specific commits. This is useful for reviewing work-in-progress or specific sets of changes.
+
+**How to determine what to put after --range:**
+
+1. First, check your git history to see available commits:
+   ```bash
+   git log --oneline -10  # Shows last 10 commits with short hashes
+   ```
+
+2. Identify the start and end commits for your range. The format is `START..END` where:
+   - `START` is the older commit (exclusive)
+   - `END` is the newer commit (inclusive)
+
+**Examples:**
+
+```bash
+# Review last 3 commits (most common)
+github-agent review --range HEAD~3..HEAD
+
+# Review changes since a specific commit
+github-agent review --range abc1234..HEAD
+
+# Review between two specific commits
+github-agent review --range abc1234..def5678
+
+# Review changes in current branch vs main
+github-agent review --range main..HEAD
+
+# Review a single commit (use the commit before it)
+github-agent review --range HEAD~1..HEAD
+
+# Review last week's commits (if you know the date)
+# First find the commit from last week:
+git log --oneline --since="1 week ago" | tail -1
+# Then use that commit hash as START
+```
+
+**Tips:**
+- Use `git log --oneline` to see commit messages and hashes
+- `HEAD~N` means N commits back from current HEAD
+- Ranges are exclusive of START, inclusive of END
+- For branch comparisons, use `branch1..branch2` to see what branch2 has that branch1 doesn't
+
 ### Draft an Issue
 
 ```bash

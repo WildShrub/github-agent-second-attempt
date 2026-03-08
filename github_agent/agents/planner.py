@@ -26,7 +26,7 @@ class PlannerAgent:
         Returns:
             Recommended action
         """
-        prompt = f"""You are a task planner. Based on the following code change analysis, decide the best action.
+        prompt = f"""You are a senior software architect. Based on the following code change analysis, decide the best action.
 
 ANALYSIS:
 - Category: {summary.category.value}
